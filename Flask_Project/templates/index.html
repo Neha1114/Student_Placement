@@ -1,11 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-    <h1>Student Placement Prediction</h1>
-</head>
-<body>
+{% extends "base.html" %}
 
-</body>
-</html>
+{% block content %}
+
+<div class="home">
+
+    <h1>🎓 Student Placement Prediction System</h1>
+
+    <p class="subtitle">
+        Welcome to the Student Placement Prediction System.
+    </p>
+
+    <hr><br>
+
+    <h2>Features</h2>
+
+    <ul class="feature-list">
+
+        <li>Upload CSV / Excel Dataset</li>
+
+        <li>Read Student Dataset</li>
+
+        <li>Save Uploaded File</li>
+
+        <li>Generate Dataset Summary</li>
+
+        <li>Display Missing Values</li>
+
+        <li>Show Duplicate Records</li>
+
+        <li>Preview Dataset</li>
+
+    </ul>
+
+</div>
+
+{% endblock %}

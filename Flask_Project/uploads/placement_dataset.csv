@@ -1,0 +1,11 @@
+Student_ID,Name,Gender,CGPA,SSC_Percentage,Inter_Percentage,Internship,Placement
+101,Rahul,Male,8.5,85,88,Yes,Yes
+102,Anjali,Female,9.1,92,90,Yes,Yes
+103,Ravi,Male,7.4,78,75,No,No
+104,Priya,Female,8.8,89,91,Yes,Yes
+105,Kiran,Male,6.9,70,72,No,No
+106,Sneha,Female,9.3,95,94,Yes,Yes
+107,Arjun,Male,8.1,82,84,Yes,Yes
+108,Divya,Female,7.8,80,79,No,No
+109,Vikram,Male,8.6,86,87,Yes,Yes
+110,Pooja,Female,8.0,81,83,Yes,No

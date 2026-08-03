@@ -1,0 +1,229 @@
+/* ===========================
+   BODY
+=========================== */
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f2f2f2;
+}
+
+/* ===========================
+   MAIN LAYOUT
+=========================== */
+
+.wrapper{
+    display:flex;
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.sidebar{
+    width:230px;
+    background:#003366;
+    color:white;
+    min-height:100vh;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    text-decoration:none;
+    color:white;
+    padding:12px;
+    margin-bottom:10px;
+    background:#004c99;
+    border-radius:5px;
+}
+
+.sidebar a:hover{
+    background:#0066cc;
+}
+
+.footer-text{
+    margin-top:40px;
+    text-align:center;
+    font-size:14px;
+}
+
+/* ===========================
+   CONTENT
+=========================== */
+
+.content{
+    flex:1;
+    padding:30px;
+}
+
+/* ===========================
+   HOME PAGE
+=========================== */
+
+.home h1{
+    color:#003366;
+}
+
+.subtitle{
+    color:gray;
+    margin-bottom:20px;
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.card{
+    width:250px;
+    background:white;
+    border:1px solid #cccccc;
+    border-radius:8px;
+    padding:20px;
+}
+
+.card h2{
+    color:#003366;
+}
+
+/* ===========================
+   UPLOAD PAGE
+=========================== */
+
+.upload-container{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    border:1px solid #cccccc;
+}
+
+.upload-container h1{
+    color:#003366;
+}
+
+input[type=file]{
+    width:100%;
+    padding:10px;
+    margin-top:15px;
+    margin-bottom:20px;
+}
+
+button{
+    background:#003366;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0055aa;
+}
+
+/* ===========================
+   MESSAGE BOXES
+=========================== */
+
+.success-box{
+    background:#d4edda;
+    color:green;
+    padding:10px;
+    margin-bottom:15px;
+}
+
+.error-box{
+    background:#f8d7da;
+    color:red;
+    padding:10px;
+    margin-bottom:15px;
+}
+
+/* ===========================
+   SUMMARY PAGE
+=========================== */
+
+.summary-container{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    border:1px solid #cccccc;
+}
+
+.summary-card{
+    margin-bottom:25px;
+    padding:15px;
+    border:1px solid #dddddd;
+    border-radius:8px;
+    background:#fafafa;
+}
+
+.summary-card h2{
+    color:#003366;
+}
+
+/* ===========================
+   TABLES
+=========================== */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+table th{
+    background:#003366;
+    color:white;
+    padding:10px;
+    border:1px solid #cccccc;
+}
+
+table td{
+    padding:10px;
+    border:1px solid #cccccc;
+}
+
+table tr:nth-child(even){
+    background:#f7f7f7;
+}
+
+/* ===========================
+   PANDAS TABLE
+=========================== */
+
+.table{
+    overflow-x:auto;
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+.wrapper{
+    flex-direction:column;
+}
+
+.sidebar{
+    width:100%;
+    min-height:auto;
+}
+
+.cards{
+    flex-direction:column;
+}
+
+.card{
+    width:100%;
+}
+
+}

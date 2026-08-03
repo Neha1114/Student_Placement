@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="summary-container">
+
+    <h1>📊 Dataset Summary</h1>
+
+    <div class="summary-card">
+
+        <h2>Dataset Information</h2>
+
+        <table>
+
+            <tr>
+                <th>Uploaded File</th>
+                <td>{{ filename }}</td>
+            </tr>
+
+            <tr>
+                <th>Excel File</th>
+                <td>{{ excel_name }}</td>
+            </tr>
+
+            <tr>
+                <th>Total Students</th>
+                <td>{{ total_students }}</td>
+            </tr>
+
+            <tr>
+                <th>Total Columns</th>
+                <td>{{ total_columns }}</td>
+            </tr>
+
+            <tr>
+                <th>Duplicate Rows</th>
+                <td>{{ duplicate_rows }}</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <div class="summary-card">
+
+        <h2>Column Names</h2>
+
+        <table>
+
+            <tr>
+                <th>S.No</th>
+                <th>Column Name</th>
+            </tr>
+
+            {% for column in column_names %}
+
+            <tr>
+
+                <td>{{ loop.index }}</td>
+
+                <td>{{ column }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <div class="summary-card">
+
+        <h2>Missing Values</h2>
+
+        <table>
+
+            <tr>
+
+                <th>Column</th>
+
+                <th>Missing Values</th>
+
+            </tr>
+
+            {% for item in missing_values %}
+
+            <tr>
+
+                <td>{{ item.column }}</td>
+
+                <td>{{ item.missing }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <div class="summary-card">
+
+        <h2>Statistical Summary</h2>
+
+        {{ statistics | safe }}
+
+    </div>
+
+    <br>
+
+    <div class="summary-card">
+
+        <h2>First 10 Records</h2>
+
+        {{ preview | safe }}
+
+    </div>
+
+    <br>
+
+    {% if students %}
+
+    <div class="summary-card">
+
+        <h2>Student List</h2>
+
+        <table>
+
+            <tr>
+
+                <th>Student ID</th>
+
+                <th>Student Name</th>
+
+            </tr>
+
+            {% for student in students %}
+
+            <tr>
+
+                <td>{{ student.id }}</td>
+
+                <td>{{ student.name }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
