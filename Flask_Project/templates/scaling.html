@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="scaling-page">
+
+    <div class="scaling-card">
+
+        <h1>⚖️ Scaling and Normalization</h1>
+
+        <p>
+            Select a scaling method to transform the numerical columns
+            of the uploaded dataset.
+        </p>
+
+        <form method="POST">
+
+            <div class="scaling-row">
+
+                <label for="method">
+                    Select Scaling Method:
+                </label>
+
+                <select name="method" id="method">
+
+                    <option value="standard">
+                        Standard Scaler
+                    </option>
+
+                    <option value="minmax">
+                        Min-Max Scaler
+                    </option>
+
+                    <option value="normalize">
+                        Normalization
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button type="submit" class="scaling-button">
+                Apply Scaling
+            </button>
+
+        </form>
+
+
+        {% if message %}
+
+        <div class="scaling-message">
+            {{ message }}
+        </div>
+
+        {% endif %}
+
+
+        {% if tables %}
+
+        <div class="scaling-result">
+
+            <h2>📊 Scaled Dataset Preview</h2>
+
+            <div class="scaled-table">
+                {{ tables | safe }}
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
