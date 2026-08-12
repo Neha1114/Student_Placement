@@ -1,0 +1,22 @@
+Student_ID,Name,Gender,CGPA,SSC_Percentage,Inter_Percentage,Internship,Projects,Communication,Placement
+1001,Neha,Female,9.4,95,92,Yes,4,Excellent,Placed
+1002,Rahul,Male,8.8,90,88,Yes,3,Good,Placed
+1003,Diya,Female,8.1,87,85,No,2,Good,Placed
+1004,Aarav,Male,7.2,78,76,No,1,Average,Not Placed
+1005,Rohan,Male,6.9,72,70,No,1,Average,Not Placed
+1006,Sneha,Female,9.1,94,93,Yes,5,Excellent,Placed
+1007,Kiran,Male,7.8,82,80,Yes,2,Good,Placed
+1008,Priya,Female,8.5,88,90,Yes,3,Excellent,Placed
+1009,Vikram,Male,6.8,69,71,No,1,Average,Not Placed
+1010,Meera,Female,9.3,96,95,Yes,5,Excellent,Placed
+1011,Arjun,Male,8.0,84,83,Yes,2,Good,Placed
+1012,Pooja,Female,7.5,80,79,No,2,Good,Not Placed
+1013,Nikhil,Male,6.5,68,67,No,1,Average,Not Placed
+1014,Kavya,Female,8.9,91,90,Yes,4,Excellent,Placed
+1015,Sai,Male,7.1,76,74,No,2,Average,Not Placed
+1016,Harsha,Male,8.4,86,87,Yes,3,Good,Placed
+1017,Likitha,Female,9.0,93,92,Yes,4,Excellent,Placed
+1018,Teja,Male,7.7,81,80,Yes,2,Good,Placed
+1019,Swathi,Female,8.2,85,84,Yes,3,Good,Placed
+1020,Ajay,Male,6.7,70,69,No,1,Average,Not Placed
+1021,Bhavya,Female,8.6,89,88,Yes,3,Excellent,Placed

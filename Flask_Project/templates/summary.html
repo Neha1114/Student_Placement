@@ -2,161 +2,334 @@
 
 {% block content %}
 
-<div class="summary-container">
+<div class="page-card">
 
-    <h1>📊 Dataset Summary</h1>
+  <div class="page-header">
 
-    <div class="summary-card">
+        <div class="page-icon">
+            📊
+        </div>
 
-        <h2>Dataset Information</h2>
+        <div>
 
-        <table>
+            <h1>Dataset Summary</h1>
 
-            <tr>
-                <th>Uploaded File</th>
-                <td>{{ filename }}</td>
-            </tr>
+            <p>
+                Basic information and statistics of your uploaded dataset.
+            </p>
 
-            <tr>
-                <th>Excel File</th>
-                <td>{{ excel_name }}</td>
-            </tr>
-
-            <tr>
-                <th>Total Students</th>
-                <td>{{ total_students }}</td>
-            </tr>
-
-            <tr>
-                <th>Total Columns</th>
-                <td>{{ total_columns }}</td>
-            </tr>
-
-            <tr>
-                <th>Duplicate Rows</th>
-                <td>{{ duplicate_rows }}</td>
-            </tr>
-
-        </table>
+        </div>
 
     </div>
 
-    <br>
+    <div class="summary-section">
 
-    <div class="summary-card">
+        <h2>📁 Dataset Information</h2>
 
-        <h2>Column Names</h2>
+        <div class="summary-grid">
 
-        <table>
+            <div class="summary-box">
 
-            <tr>
-                <th>S.No</th>
-                <th>Column Name</th>
-            </tr>
+                <span class="summary-label">
+                    Uploaded File
+                </span>
 
-            {% for column in column_names %}
+                <strong>
+                    {{ filename }}
+                </strong>
 
-            <tr>
+            </div>
 
-                <td>{{ loop.index }}</td>
 
-                <td>{{ column }}</td>
+            <div class="summary-box">
 
-            </tr>
+                <span class="summary-label">
+                    Excel File
+                </span>
 
-            {% endfor %}
+                <strong>
+                    {{ excel_name }}
+                </strong>
 
-        </table>
+            </div>
 
-    </div>
 
-    <br>
+            <div class="summary-box">
 
-    <div class="summary-card">
+                <span class="summary-label">
+                    Total Rows
+                </span>
 
-        <h2>Missing Values</h2>
+                <strong>
+                    {{ total_students }}
+                </strong>
 
-        <table>
+            </div>
 
-            <tr>
 
-                <th>Column</th>
+            <div class="summary-box">
 
-                <th>Missing Values</th>
+                <span class="summary-label">
+                    Total Columns
+                </span>
 
-            </tr>
+                <strong>
+                    {{ total_columns }}
+                </strong>
 
-            {% for item in missing_values %}
+            </div>
 
-            <tr>
 
-                <td>{{ item.column }}</td>
+            <div class="summary-box">
 
-                <td>{{ item.missing }}</td>
+                <span class="summary-label">
+                    Duplicate Rows
+                </span>
 
-            </tr>
+                <strong>
+                    {{ duplicate_rows }}
+                </strong>
 
-            {% endfor %}
+            </div>
 
-        </table>
-
-    </div>
-
-    <br>
-
-    <div class="summary-card">
-
-        <h2>Statistical Summary</h2>
-
-        {{ statistics | safe }}
-
-    </div>
-
-    <br>
-
-    <div class="summary-card">
-
-        <h2>First 10 Records</h2>
-
-        {{ preview | safe }}
+        </div>
 
     </div>
 
-    <br>
+    <div class="summary-section">
+
+        <h2>📋 Column Names</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>S.No</th>
+
+                        <th>Column Name</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for column in column_names %}
+
+                    <tr>
+
+                        <td>
+                            {{ loop.index }}
+                        </td>
+
+                        <td>
+                            {{ column }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="summary-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>🔍 Missing Values</h2>
+
+                <p>
+                    Number of empty values present in each column.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('missing_values') }}"
+               class="small-button">
+
+                View Details
+
+            </a>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Column</th>
+
+                        <th>Missing Values</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in missing_values %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.column }}
+                        </td>
+
+                        <td>
+
+                            {% if item.missing > 0 %}
+
+                                <span class="missing-count">
+                                    {{ item.missing }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="no-missing">
+                                    0
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="summary-section">
+
+        <h2>📈 Statistical Summary</h2>
+
+        <div class="pandas-table">
+
+            {{ statistics | safe }}
+
+        </div>
+
+    </div>
+
+    <div class="summary-section">
+
+        <h2>👀 Dataset Preview</h2>
+
+        <p>
+            First 10 records from the uploaded dataset.
+        </p>
+
+        <div class="pandas-table">
+
+            {{ preview | safe }}
+
+        </div>
+
+    </div>
 
     {% if students %}
 
-    <div class="summary-card">
+    <div class="summary-section">
 
-        <h2>Student List</h2>
+        <h2>🎓 Student List</h2>
 
-        <table>
+        <div class="table-container">
 
-            <tr>
+            <table>
 
-                <th>Student ID</th>
+                <thead>
 
-                <th>Student Name</th>
+                    <tr>
 
-            </tr>
+                        <th>Student ID</th>
 
-            {% for student in students %}
+                        <th>Student Name</th>
 
-            <tr>
+                    </tr>
 
-                <td>{{ student.id }}</td>
+                </thead>
 
-                <td>{{ student.name }}</td>
+                <tbody>
 
-            </tr>
+                    {% for student in students %}
 
-            {% endfor %}
+                    <tr>
 
-        </table>
+                        <td>
+                            {{ student.id }}
+                        </td>
+
+                        <td>
+                            {{ student.name }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
 
     </div>
 
     {% endif %}
+
+    <div class="next-step-card">
+
+        <h2>🚀 Continue Data Preparation</h2>
+
+        <p>
+            Your dataset has been summarized successfully.
+            You can now continue with preprocessing.
+        </p>
+
+        <div class="next-buttons">
+
+            <a href="{{ url_for('missing_values') }}">
+                🔍 Missing Values
+            </a>
+
+            <a href="{{ url_for('encoding') }}">
+                🔤 Encoding
+            </a>
+
+            <a href="{{ url_for('scaling') }}">
+                ⚖️ Scaling
+            </a>
+
+            <a href="{{ url_for('visualization') }}">
+                📈 Visualization
+            </a>
+
+        </div>
+
+    </div>
 
 </div>
 

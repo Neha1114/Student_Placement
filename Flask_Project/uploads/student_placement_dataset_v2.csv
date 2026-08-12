@@ -1,0 +1,21 @@
+Student_ID,Name,Gender,CGPA,SSC_Percentage,Inter_Percentage,Internship,Projects,Communication,Placement
+1001,Neha,Female,9.4,96,72,No,3,Average,Placed
+1002,Rahul,Male,8.2,99,73,No,5,Good,Placed
+1003,Aarav,Male,7.82,89,83,No,2,Excellent,Placed
+1004,Diya,Female,6.32,79,93,No,3,Average,Placed
+1005,Rohan,Male,7.12,64,67,No,2,Good,Placed
+1006,Ananya,Female,9.64,86,62,Yes,5,Average,Placed
+1007,Sneha,Female,7.33,82,98,No,5,Good,Not Placed
+1008,Kiran,Male,9.28,77,90,Yes,1,Average,Placed
+1009,Priya,Female,8.52,88,78,No,3,Excellent,Placed
+1010,Vikram,Male,7.39,99,67,No,1,Excellent,Placed
+1011,Meera,Female,6.5,75,85,No,4,Excellent,Not Placed
+1012,Arjun,Male,7.75,95,77,Yes,4,Average,Placed
+1013,Pooja,Female,8.75,82,84,Yes,2,Excellent,Not Placed
+1014,Nikhil,Male,6.59,74,60,No,5,Excellent,Placed
+1015,Kavya,Female,7.1,69,86,No,5,Average,Not Placed
+1016,Suresh,Male,9.72,92,99,Yes,4,Average,Placed
+1017,Nisha,Female,7.55,85,66,No,4,Excellent,Placed
+1018,Varun,Male,6.26,73,88,Yes,1,Good,Not Placed
+1019,Aisha,Female,6.4,96,69,Yes,3,Average,Not Placed
+1020,Manoj,Male,6.27,73,99,No,2,Average,Placed

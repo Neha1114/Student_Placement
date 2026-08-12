@@ -2,65 +2,100 @@
 
 {% block content %}
 
-<div class="upload-container">
+<div class="page-card">
 
-    <h1>📂 Upload Student Dataset</h1>
+    <div class="page-header">
 
-    <p>
-        Upload a CSV or Excel file to generate the dataset summary.
-    </p>
+        <div class="page-icon">
+            📂
+        </div>
+
+        <div>
+            <h1>Upload Dataset</h1>
+
+            <p>
+                Upload a CSV or Excel file to start the ML data preparation process.
+            </p>
+        </div>
+
+    </div>
+
 
     {% if message %}
 
-        {% if status == "error" %}
-
-            <div class="error-box">
-                {{ message }}
-            </div>
-
-        {% else %}
-
-            <div class="success-box">
-                {{ message }}
-            </div>
-
-        {% endif %}
+        <div class="{% if status == 'error' %}error-box{% else %}success-box{% endif %}">
+            {{ message }}
+        </div>
 
     {% endif %}
 
-    <form method="POST" enctype="multipart/form-data">
 
-        <label>Select Dataset</label>
+    <div class="upload-box">
 
-        <input
-            type="file"
-            name="dataset"
-            accept=".csv,.xlsx,.xls"
-            required>
+        <h2>📁 Select Your Dataset</h2>
 
-        <br><br>
+        <p>
+            Supported file formats: <strong>CSV, XLSX, XLS</strong>
+        </p>
 
-        <button type="submit">
-            Upload Dataset
-        </button>
 
-    </form>
+        <form action="{{ url_for('upload') }}"
+              method="POST"
+              enctype="multipart/form-data">
 
-    <br>
+            <div class="file-input">
 
-    <div class="note">
+                <label for="dataset">
+                    Choose Dataset
+                </label>
 
-        <h3>Accepted Files</h3>
+                <input
+                    type="file"
+                    id="dataset"
+                    name="dataset"
+                    accept=".csv,.xlsx,.xls"
+                    required
+                >
 
-        <ul>
+            </div>
 
-            <li>CSV (.csv)</li>
 
-            <li>Excel (.xlsx)</li>
+            <button type="submit" class="primary-button">
+                🚀 Upload Dataset
+            </button>
 
-            <li>Excel (.xls)</li>
+        </form>
 
-        </ul>
+    </div>
+
+
+    <div class="upload-info">
+
+        <h3>What happens after uploading?</h3>
+
+        <div class="info-list">
+
+            <div>
+                <span>1</span>
+                <p>Dataset is loaded and checked.</p>
+            </div>
+
+            <div>
+                <span>2</span>
+                <p>Basic dataset information is generated.</p>
+            </div>
+
+            <div>
+                <span>3</span>
+                <p>Missing values and duplicate rows are identified.</p>
+            </div>
+
+            <div>
+                <span>4</span>
+                <p>You can continue with preprocessing and visualization.</p>
+            </div>
+
+        </div>
 
     </div>
 

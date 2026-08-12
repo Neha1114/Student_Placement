@@ -2,35 +2,303 @@
 
 {% block content %}
 
-<div class="home">
+<div class="home-page">
 
-    <h1>🎓 Student Placement Prediction System</h1>
+    <div class="home-header">
 
-    <p class="subtitle">
-        Welcome to the Student Placement Prediction System.
-    </p>
+        <div>
 
-    <hr><br>
+            <h1>
+                👋 Welcome to ML Pipeline
+            </h1>
 
-    <h2>Features</h2>
+            <p class="home-subtitle">
+                Prepare, analyze and visualize your dataset
+                before applying machine learning.
+            </p>
 
-    <ul class="feature-list">
+        </div>
 
-        <li>Upload CSV / Excel Dataset</li>
+    </div>
 
-        <li>Read Student Dataset</li>
+    <div class="welcome-card">
 
-        <li>Save Uploaded File</li>
+        <div class="welcome-icon">
+            🤖
+        </div>
 
-        <li>Generate Dataset Summary</li>
+        <div>
 
-        <li>Display Missing Values</li>
+            <h2>
+                Student Placement Prediction
+            </h2>
 
-        <li>Show Duplicate Records</li>
+            <p>
+                This application helps you prepare your dataset
+                step-by-step for a machine learning model.
+            </p>
 
-        <li>Preview Dataset</li>
+        </div>
 
-    </ul>
+    </div>
+
+    <h2 class="section-title">
+        🚀 Available Features
+    </h2>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                📂
+            </div>
+
+            <h3>
+                Upload Dataset
+            </h3>
+
+            <p>
+                Upload your CSV or Excel dataset
+                for processing.
+            </p>
+
+            <a href="{{ url_for('upload') }}"
+               class="feature-button">
+
+                Upload
+
+            </a>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                📊
+            </div>
+
+            <h3>
+                Dataset Summary
+            </h3>
+
+            <p>
+                View basic information about
+                your uploaded dataset.
+            </p>
+
+            <a href="{{ url_for('summary') }}"
+               class="feature-button">
+
+                View Summary
+
+            </a>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🔍
+            </div>
+
+            <h3>
+                Missing Values
+            </h3>
+
+            <p>
+                Find missing values in different
+                columns of your dataset.
+            </p>
+
+            <a href="{{ url_for('missing_values') }}"
+               class="feature-button">
+
+                Check Values
+
+            </a>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🔤
+            </div>
+
+            <h3>
+                Encoding
+            </h3>
+
+            <p>
+                Convert categorical data into
+                numerical form.
+            </p>
+
+            <a href="{{ url_for('encoding') }}"
+               class="feature-button">
+
+                Encode
+
+            </a>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                ⚖️
+            </div>
+
+            <h3>
+                Scaling
+            </h3>
+
+            <p>
+                Scale numerical features using
+                different scaling methods.
+            </p>
+
+            <a href="{{ url_for('scaling') }}"
+               class="feature-button">
+
+                Scale Data
+
+            </a>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                📈
+            </div>
+
+            <h3>
+                Visualization
+            </h3>
+
+            <p>
+                Create graphs and charts to
+                understand your dataset.
+            </p>
+
+            <a href="{{ url_for('visualization') }}"
+               class="feature-button">
+
+                Visualize
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="pipeline-card">
+
+        <h2>
+            🔄 ML Data Preparation Flow
+        </h2>
+
+
+        <div class="pipeline">
+
+            <div class="pipeline-step">
+
+                <span>1</span>
+
+                <p>
+                    Upload
+                </p>
+
+            </div>
+
+
+            <div class="pipeline-arrow">
+                →
+            </div>
+
+
+            <div class="pipeline-step">
+
+                <span>2</span>
+
+                <p>
+                    Summary
+                </p>
+
+            </div>
+
+
+            <div class="pipeline-arrow">
+                →
+            </div>
+
+
+            <div class="pipeline-step">
+
+                <span>3</span>
+
+                <p>
+                    Missing Values
+                </p>
+
+            </div>
+
+
+            <div class="pipeline-arrow">
+                →
+            </div>
+
+
+            <div class="pipeline-step">
+
+                <span>4</span>
+
+                <p>
+                    Encoding
+                </p>
+
+            </div>
+
+
+            <div class="pipeline-arrow">
+                →
+            </div>
+
+
+            <div class="pipeline-step">
+
+                <span>5</span>
+
+                <p>
+                    Scaling
+                </p>
+
+            </div>
+
+
+            <div class="pipeline-arrow">
+                →
+            </div>
+
+
+            <div class="pipeline-step">
+
+                <span>6</span>
+
+                <p>
+                    Visualization
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
 
 </div>
 

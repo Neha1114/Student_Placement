@@ -5,10 +5,9 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Student Placement Prediction</title>
+    <title>ML Pipeline</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
@@ -19,50 +18,70 @@
 
 <div class="wrapper">
 
-    <!-- Sidebar -->
-
     <aside class="sidebar">
 
-        <h2>🎓 ML Pipeline</h2>
+        <div class="sidebar-title">
+            🎓 ML Pipeline
+        </div>
 
-        <a href="{{ url_for('home') }}">
-            🏠 Home
-        </a>
 
-        <br>
+        <nav class="sidebar-menu">
 
-        <a href="{{ url_for('upload') }}">
-            📂 Upload Dataset
-        </a>
+            <a href="{{ url_for('home') }}">
+                🏠
+                <span>Home</span>
+            </a>
 
-        <br>
 
-        <a href="{{ url_for('summary') }}">
-            📊 Dataset Summary
-        </a>
+            <a href="{{ url_for('upload') }}">
+                📂
+                <span>Upload Dataset</span>
+            </a>
 
-        <br>
 
-        <a href="{{ url_for('visualization') }}">
-            📈 Visualization
-        </a>
-        
-        <br>
+            <a href="{{ url_for('summary') }}">
+                📊
+                <span>Dataset Summary</span>
+            </a>
 
-        <a href="{{ url_for('scaling') }}">
-            ⚖️ Scaling
-        </a>
 
-        <hr>
+            <a href="{{ url_for('missing_values') }}">
+                🔍
+                <span>Missing Values</span>
+            </a>
 
-        <p class="footer-text">
-            Student Placement Prediction
-        </p>
+
+            <a href="{{ url_for('encoding') }}">
+                🔤
+                <span>Encoding</span>
+            </a>
+
+
+            <a href="{{ url_for('scaling') }}">
+                ⚖️
+                <span>Scaling</span>
+            </a>
+
+
+            <a href="{{ url_for('visualization') }}">
+                📈
+                <span>Visualization</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <div class="footer-line"></div>
+
+            <p>
+                Student Placement Prediction
+            </p>
+
+        </div>
 
     </aside>
-
-
-    <!-- Main Content -->
 
     <main class="content">
 

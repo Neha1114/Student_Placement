@@ -1,0 +1,396 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-card">
+
+    <div class="page-header">
+
+        <div class="page-icon">
+            🔤
+        </div>
+
+        <div>
+            <h1>Encoding</h1>
+
+            <p>
+                Convert categorical data into numerical values
+                for machine learning.
+            </p>
+        </div>
+
+    </div>
+
+
+    {% if not columns %}
+
+    <div class="empty-box">
+
+        <div class="empty-icon">
+            📂
+        </div>
+
+        <h2>No Dataset Uploaded</h2>
+
+        <p>
+            Please upload a dataset before applying encoding.
+        </p>
+
+        <a href="{{ url_for('upload') }}" class="primary-button">
+            Upload Dataset
+        </a>
+
+    </div>
+
+    {% else %}
+
+
+    <div class="form-section">
+
+        <h2>⚙️ Encoding Settings</h2>
+
+        <p>
+            Select a categorical column and choose an encoding method.
+        </p>
+
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label for="column">
+                    Select Categorical Column
+                </label>
+
+                <select
+                    name="column"
+                    id="column"
+                    required
+                >
+
+                    <option value="">
+                        -- Select Column --
+                    </option>
+
+                    {% for column in categorical_columns %}
+
+                    <option
+                        value="{{ column }}"
+                        {% if selected_column == column %}
+                        selected
+                        {% endif %}
+                    >
+
+                        {{ column }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="method">
+                    Select Encoding Method
+                </label>
+
+                <select
+                    name="method"
+                    id="method"
+                    required
+                    onchange="showTargetColumn()"
+                >
+
+                    <option value="">
+                        -- Select Method --
+                    </option>
+
+                    <option
+                        value="onehot"
+                        {% if selected_method == "onehot" %}
+                        selected
+                        {% endif %}
+                    >
+                        One-Hot Encoding
+                    </option>
+
+                    <option
+                        value="ordinal"
+                        {% if selected_method == "ordinal" %}
+                        selected
+                        {% endif %}
+                    >
+                        Ordinal Encoding
+                    </option>
+
+                    <option
+                        value="target"
+                        {% if selected_method == "target" %}
+                        selected
+                        {% endif %}
+                    >
+                        Target Encoding
+                    </option>
+
+                    <option
+                        value="embedding"
+                        {% if selected_method == "embedding" %}
+                        selected
+                        {% endif %}
+                    >
+                        Embedding-Based Encoding
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div
+                class="form-group"
+                id="target-section"
+                style="display: none;"
+            >
+
+                <label for="target_column">
+                    Select Target Column
+                </label>
+
+                <select
+                    name="target_column"
+                    id="target_column"
+                >
+
+                    <option value="">
+                        -- Select Target Column --
+                    </option>
+
+                    {% for column in target_columns %}
+
+                    <option
+                        value="{{ column }}"
+                        {% if selected_target == column %}
+                        selected
+                        {% endif %}
+                    >
+
+                        {{ column }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <p>
+                    Target encoding uses the average target value
+                    for each category.
+                </p>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="primary-button"
+            >
+                🔄 Apply Encoding
+            </button>
+
+        </form>
+
+    </div>
+
+
+    {% if message %}
+
+    <div class="success-box">
+        {{ message }}
+    </div>
+
+    {% endif %}
+
+
+    {% if error %}
+
+    <div class="error-box">
+        {{ error }}
+    </div>
+
+    {% endif %}
+
+
+    {% if tables %}
+
+    <div class="summary-section">
+
+        <h2>📊 Encoded Dataset Preview</h2>
+
+        <p>
+            The first 20 rows of the encoded dataset are shown below.
+        </p>
+
+        <div class="pandas-table">
+
+            {{ tables | safe }}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <div class="info-section">
+
+        <h2>💡 Encoding Methods</h2>
+
+        <div class="method-grid">
+
+
+            <div class="method-card">
+
+                <h3>1. One-Hot Encoding</h3>
+
+                <p>
+                    Creates separate columns for each category
+                    and uses 0 and 1 values.
+                </p>
+
+                <p>
+                    Example:
+                    CSE → 1,0,0
+                </p>
+
+            </div>
+
+
+            <div class="method-card">
+
+                <h3>2. Ordinal Encoding</h3>
+
+                <p>
+                    Converts categories into numerical values.
+                </p>
+
+                <p>
+                    Example:
+                    Low → 0, Medium → 1, High → 2
+                </p>
+
+            </div>
+
+
+            <div class="method-card">
+
+                <h3>3. Target Encoding</h3>
+
+                <p>
+                    Replaces each category with the average
+                    value of the selected target column.
+                </p>
+
+                <p>
+                    This method requires a target column.
+                </p>
+
+            </div>
+
+
+            <div class="method-card">
+
+                <h3>4. Embedding-Based Encoding</h3>
+
+                <p>
+                    Converts categories into small numerical
+                    vectors.
+                </p>
+
+                <p>
+                    This is useful when categorical data has
+                    many different categories.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <div class="next-step-card">
+
+        <h2>🚀 Continue Preprocessing</h2>
+
+        <p>
+            After encoding categorical columns, continue with
+            scaling or visualization.
+        </p>
+
+        <div class="next-buttons">
+
+            <a href="{{ url_for('scaling') }}">
+                ⚖️ Scaling
+            </a>
+
+            <a href="{{ url_for('visualization') }}">
+                📈 Visualization
+            </a>
+
+            <a href="{{ url_for('summary') }}">
+                📊 Summary
+            </a>
+
+        </div>
+
+    </div>
+
+
+    {% endif %}
+
+</div>
+
+
+<script>
+
+function showTargetColumn() {
+
+    const method =
+        document.getElementById("method").value;
+
+    const targetSection =
+        document.getElementById("target-section");
+
+    const targetColumn =
+        document.getElementById("target_column");
+
+
+    if (method === "target") {
+
+        targetSection.style.display = "block";
+
+        targetColumn.required = true;
+
+    } else {
+
+        targetSection.style.display = "none";
+
+        targetColumn.required = false;
+
+    }
+
+}
+
+
+window.onload = function() {
+
+    showTargetColumn();
+
+};
+
+</script>
+
+{% endblock %}
